@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { HeroAnalyticsVisual } from "./components/DashboardPreview";
+import BackToTop from "./components/BackToTop";
 import Footer from "./components/Footer";
 import {
   ExternalIcon,
@@ -8,8 +8,10 @@ import {
   MapPinIcon,
 } from "./components/Icons";
 import Navbar from "./components/Navbar";
-import ProjectCard from "./components/ProjectCard";
+import ProjectCarousel from "./components/ProjectCarousel";
+import CertificationCarousel from "./components/CertificationCarousel";
 import ProjectModal from "./components/ProjectModal";
+import Reveal from "./components/Reveal";
 import SectionHeading from "./components/SectionHeading";
 import {
   certifications,
@@ -43,6 +45,7 @@ export default function App() {
       </main>
       <Footer />
       <ProjectModal project={activeProject} onClose={closeProject} />
+      <BackToTop />
     </div>
   );
 }
@@ -53,9 +56,26 @@ function Hero() {
       className="relative overflow-hidden border-b border-slate-100"
       aria-labelledby="hero-title"
     >
+      {/* ambient background accents */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
+        <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-brand-100 opacity-60 blur-3xl" />
+        <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-brand-50 opacity-80 blur-3xl" />
+      </div>
+
       <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-12 px-5 pt-1 pb-12 sm:px-6 sm:pt-1 sm:pb-16 lg:grid-cols-[.95fr_1.05fr] lg:px-8 lg:pt-1 lg:pb-20">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Open to Internship &amp; Entry-Level Roles
+          </div>
+
+          <p className="mt-5 text-sm font-semibold uppercase tracking-[0.2em] text-brand-600">
             Hello, I'm
           </p>
           <h1
@@ -102,8 +122,8 @@ function Hero() {
 
 function HeroProfilePhoto() {
   return (
-    <div className="mx-auto w-full max-w-[440px]">
-      <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="mx-auto w-full max-w-[440px] pb-6">
+      <div className="relative rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm">
         <div className="overflow-hidden rounded-[1.5rem]">
           <img
             src="/image/luthfi-profile.jpeg"
@@ -112,18 +132,17 @@ function HeroProfilePhoto() {
           />
         </div>
 
-        {/* <div className="mt-4 flex items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+        {/* <div className="absolute -bottom-6 left-1/2 flex w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">
-              Profile
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">
+              Focus
             </p>
-            <p className="mt-1 text-sm font-medium text-navy-950">
-              Luthfi Awaludin
+            <p className="mt-1 text-sm font-semibold text-navy-950">
+              Data Analytics &amp; BI
             </p>
           </div>
-
-          <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-            Data Analytics
+          <span className="shrink-0 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+            Tasikmalaya, ID
           </span>
         </div> */}
       </div>
@@ -134,7 +153,7 @@ function HeroProfilePhoto() {
 function About() {
   return (
     <section id="about" className="scroll-mt-0 bg-slate-50/70 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
           <SectionHeading eyebrow="Profile" title="About Me" />
           <div>
@@ -202,7 +221,7 @@ function About() {
             </dl>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -210,23 +229,17 @@ function About() {
 function Projects({ onOpenProject }) {
   return (
     <section id="projects" className="scroll-mt-0 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Selected Work"
           title="Featured Projects"
           description="Selected projects demonstrating business intelligence, data quality, survey analytics, sales analysis, dashboard development, and applied data workflows across real-world and project-based datasets."
         />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onOpen={onOpenProject}
-            />
-          ))}
+        <div className="mt-10">
+          <ProjectCarousel projects={projects} onOpen={onOpenProject} />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -237,7 +250,7 @@ function Experience() {
       id="experience"
       className="scroll-mt-0 border-y border-slate-100 bg-slate-50/70 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Professional & Organizational"
           title="Experience"
@@ -285,7 +298,7 @@ function Experience() {
             </article>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -293,7 +306,7 @@ function Experience() {
 function Skills() {
   return (
     <section id="skills" className="scroll-mt-0 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Capabilities"
           title="Skills"
@@ -303,7 +316,7 @@ function Skills() {
           {skillGroups.map((group) => (
             <section
               key={group.title}
-              className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
+              className="rounded-2xl border border-slate-200 bg-white p-5 transition-shadow duration-300 hover:shadow-soft sm:p-6"
             >
               <h3 className="text-base font-semibold text-navy-950">
                 {group.title}
@@ -325,7 +338,7 @@ function Skills() {
             </section>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -336,66 +349,17 @@ function Certifications() {
       id="certifications"
       className="scroll-mt-0 border-y border-slate-100 bg-slate-50/70 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Learning & Credentials"
           title="Certifications"
           description="Selected certificates from bootcamps, project-based learning, and practical data-analysis training."
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {certifications.map((certification) => (
-            <article
-              key={certification.title}
-              className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-soft"
-            >
-              <a
-                href={certification.image}
-                target="_blank"
-                rel="noreferrer"
-                className="block overflow-hidden border-b border-slate-200 bg-slate-100"
-                aria-label={`Open ${certification.title} certificate`}
-              >
-                <div className="aspect-[16/9] overflow-hidden bg-white p-2 sm:p-3">
-                  <img
-                    src={certification.image}
-                    alt={certification.imageAlt}
-                    className="h-full w-full object-contain object-center transition duration-300 group-hover:scale-[1.01]"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              </a>
 
-              <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.08em] text-brand-600">
-                  <span>{certification.provider}</span>
-                  <span className="text-slate-300" aria-hidden="true">
-                    •
-                  </span>
-                  <span className="text-slate-500">{certification.date}</span>
-                </div>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight text-navy-950 sm:text-xl">
-                  {certification.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600">
-                  {certification.focus}
-                </p>
-                <p className="mt-4 inline-flex w-fit rounded-md bg-brand-50 px-2.5 py-1.5 text-xs font-semibold text-brand-600">
-                  {certification.achievement}
-                </p>
-                <a
-                  href={certification.image}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition hover:text-brand-600"
-                >
-                  View Certificate <ExternalIcon className="h-4 w-4" />
-                </a>
-              </div>
-            </article>
-          ))}
+        <div className="mt-10">
+          <CertificationCarousel certifications={certifications} />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -403,7 +367,7 @@ function Certifications() {
 function Contact() {
   return (
     <section id="contact" className="scroll-mt-0 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <Reveal className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <SectionHeading
             eyebrow="Contact"
@@ -441,16 +405,6 @@ function Contact() {
                   github.com/luthfiaw13
                 </a>
               </ContactRow>
-              {/* <ContactRow icon={<LinkIcon />} label="Instagram">
-                <a
-                  href="https://www.instagram.com/uphiii_"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-navy-950 transition hover:text-brand-600"
-                >
-                  @uphiii_
-                </a>
-              </ContactRow> */}
               <ContactRow icon={<MapPinIcon />} label="Location">
                 <span className="font-medium text-navy-950">
                   Tasikmalaya, West Java, Indonesia
@@ -468,7 +422,7 @@ function Contact() {
             <ExternalIcon className="h-4 w-4" />
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

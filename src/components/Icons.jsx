@@ -77,3 +77,27 @@ export function ExternalIcon(props) {
     </IconBase>
   )
 }
+
+export function ChevronLeftIcon(props) {
+  return (
+    <IconBase {...props}>
+      <path d="m15 6-6 6 6 6" />
+    </IconBase>
+  )
+}
+
+export function ChevronRightIcon(props) {
+  return (
+    <IconBase {...props}>
+      <path d="m9 6 6 6-6 6" />
+    </IconBase>
+  )
+}
+
+export function ChevronUpIcon(props) {
+  return (
+    <IconBase {...props}>
+      <path d="m18 15-6-6-6 6" />
+    </IconBase>
+  )
+}

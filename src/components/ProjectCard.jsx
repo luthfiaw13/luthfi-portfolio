@@ -3,9 +3,44 @@ import { ArrowRightIcon } from "./Icons";
 
 export default function ProjectCard({ project, onOpen }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-card">
-      <div className="aspect-[16/10] overflow-hidden bg-slate-50 p-3 sm:p-4">
-        <div className="h-full transition duration-300 group-hover:scale-[1.01]">
+    <article
+      className="
+      group
+      flex
+      h-full
+      flex-col
+      rounded-2xl
+      border
+      border-slate-200
+      bg-white
+      overflow-hidden
+      transition-all
+      duration-300
+      hover:-translate-y-1
+      hover:border-blue-200
+      hover:shadow-[0_20px_40px_-15px_rgba(15,23,42,0.18)]
+      "
+    >
+      <div
+        className="
+        h-[320px]
+        overflow-hidden
+        rounded-t-2xl
+        bg-slate-50
+        p-3
+        sm:p-4
+        "
+      >
+        <div
+          className="
+          h-full
+          w-full
+          transition-transform
+          duration-500
+          ease-out
+          group-hover:scale-[1.02]
+          "
+        >
           <ProjectMedia project={project} />
         </div>
       </div>
@@ -18,10 +53,21 @@ export default function ProjectCard({ project, onOpen }) {
             {project.year}
           </span>
         </div>
-        <h3 className="text-xl font-semibold tracking-tight text-navy-950">
+        <h3
+          className="
+          line-clamp-2
+          min-h-[3.5rem]
+          text-xl
+          font-bold
+          text-slate-900
+          transition-colors
+          duration-300
+          group-hover:text-blue-700
+          "
+        >
           {project.title}
         </h3>
-        <p className="mt-3 text-sm leading-6 text-slate-600">
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-slate-600">
           {project.description}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
