@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import BackToTop from "./components/BackToTop";
 import Footer from "./components/Footer";
 import {
@@ -51,6 +51,38 @@ export default function App() {
 }
 
 function Hero() {
+  const name = "Luthfi Awaludin";
+  const [displayName, setDisplayName] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    let timer;
+    const currentLength = displayName.length;
+
+    if (!isDeleting && currentLength < name.length) {
+      // Mengetik dengan kecepatan bervariasi
+      timer = setTimeout(
+        () => {
+          setDisplayName(name.slice(0, currentLength + 1));
+        },
+        150 - Math.random() * 50,
+      );
+    } else if (isDeleting && currentLength > 0) {
+      // Menghapus karakter
+      timer = setTimeout(() => {
+        setDisplayName(name.slice(0, currentLength - 1));
+      }, 50);
+    } else if (!isDeleting && currentLength === name.length) {
+      // Jeda setelah nama lengkap
+      timer = setTimeout(() => setIsDeleting(true), 3000);
+    } else if (isDeleting && currentLength === 0) {
+      // Jeda sebelum mulai mengetik ulang
+      timer = setTimeout(() => setIsDeleting(false), 800);
+    }
+
+    return () => clearTimeout(timer);
+  }, [displayName, isDeleting]);
+
   return (
     <section
       className="relative overflow-hidden border-b border-slate-100"
@@ -79,10 +111,22 @@ function Hero() {
             Hello, I'm
           </p>
           <h1
-            id="hero-title"
-            className="mt-4 text-5xl font-semibold uppercase tracking-[-0.045em] text-navy-950 sm:text-6xl lg:text-7xl"
+            className="
+            mt-4
+            text-4xl
+            whitespace-nowrap
+            font-bold
+            normal-case
+            tracking-[-0.03em]
+            text-navy-950
+            sm:text-5xl
+            lg:text-6xl
+            "
           >
-            Luthfi Awaludin
+            <span>{displayName}</span>
+            <span className="animate-pulse font-light text-brand-500 ml-[2px]">
+              |
+            </span>
           </h1>
           <div className="mt-6 space-y-1 text-lg font-medium text-slate-700 sm:text-xl">
             <p>Final-Year Informatics Student</p>
