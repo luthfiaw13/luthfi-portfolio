@@ -17,8 +17,8 @@ export const projects = [
       "A business intelligence project integrating four Kimia Farma datasets in Google BigQuery to analyze sales, profitability, transactions, regional contribution, customer ratings, and branch performance from 2020 to 2023.",
     technologies: ["SQL", "Google BigQuery", "Looker Studio"],
     previewType: "kimia",
-    cardImage: "/projects/kimia-farma-dashboard-1.webp",
-    cardImagePosition: "top",
+    cardImage: "/projects/dashboard_kimiaFarma.png",
+    cardImagePosition: "center",
     images: [
       {
         src: "/projects/kimia-farma-dashboard-1.webp",
@@ -203,7 +203,7 @@ export const projects = [
       "An interactive sales performance dashboard built from 10,000 cleaned kitchen-equipment transactions, using Google BigQuery as the data source and Looker Studio to analyze revenue, order performance, monthly trends, products, categories, and geographic sales.",
     technologies: ["Microsoft Excel", "Google BigQuery", "Looker Studio"],
     previewType: "sales",
-    cardImage: "/projects/kitchen-equipment-dashboard.webp",
+    cardImage: "/projects/dashboard_kitchen.png",
     cardImagePosition: "center",
     images: [
       {
@@ -289,11 +289,11 @@ export const projects = [
       "Slicers & Timeline",
     ],
     previewType: "excel",
-    cardImage: "/projects/excel-dashboard.webp",
+    cardImage: "/projects/dashboard_excel.png",
     cardImagePosition: "center",
     images: [
       {
-        src: "/projects/excel-dashboard.webp",
+        src: "/projects/dashboard_excel.png",
         alt: "Microsoft Excel sales dashboard showing net sales, quantity, average customer rating, shipping fee, monthly sales trend, platform mix, city and product rankings, and order status.",
         caption:
           "Microsoft Excel dashboard — KPI summary, filters, monthly trend, platform mix, product/city rankings, order status, and management summary.",
@@ -376,8 +376,8 @@ export const projects = [
       "Information Retrieval",
     ],
     previewType: "chatbot",
-    cardImage: "/projects/bakul-chatbot.webp",
-    cardImagePosition: "top",
+    cardImage: "/projects/chatbot_bakul.png",
+    cardImagePosition: "center",
     images: [
       {
         src: "/projects/bakul-home.webp",
