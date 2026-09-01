@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { ArrowRightIcon, GithubIcon, CodeIcon } from "./Icons";
+
 function Metric({ label, value, change }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
@@ -222,48 +225,79 @@ function ChatbotPreview() {
     </div>
   );
 }
-function DescanPreview() {
+function PipelineStep({ number, label }) {
   return (
-    <div className="h-full rounded-2xl border border-slate-200 bg-slate-50 p-4">
-      <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-3">
-        <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-600">
-            Survey Quality Monitoring
-          </p>
-          <p className="mt-0.5 text-xs font-semibold text-navy-950">
-            Desa Cantik Kahuripan · 2025
-          </p>
+    <div className="flex flex-1 flex-col items-center gap-1 rounded-lg border border-slate-200 bg-white px-1.5 py-2 text-center shadow-sm">
+      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-50 text-[9px] font-semibold text-brand-600">
+        {number}
+      </span>
+      <span className="text-[8.5px] font-medium leading-tight text-slate-600">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+function PipelineRow({ steps, startNumber }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      {steps.map((step, index) => (
+        <Fragment key={step}>
+          <PipelineStep number={startNumber + index} label={step} />
+          {index < steps.length - 1 ? (
+            <ArrowRightIcon className="h-3 w-3 shrink-0 text-slate-300" />
+          ) : null}
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+function DescanPreview() {
+  const steps = [
+    "Data Collection",
+    "Data Prep",
+    "Validation",
+    "Quality Check",
+    "Analysis",
+    "Reporting",
+  ];
+
+  return (
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4">
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-600">
+              Data Pipeline
+            </p>
+            <p className="mt-0.5 text-xs font-semibold text-navy-950">
+              Desa Cantik Kahuripan · 2025
+            </p>
+          </div>
+          <span className="rounded-md bg-white px-2 py-1 text-[9px] font-semibold text-slate-500 shadow-sm">
+            19 RW
+          </span>
         </div>
 
-        <span className="rounded-md bg-white px-2 py-1 text-[9px] font-semibold text-slate-500 shadow-sm">
-          19 RW
-        </span>
-      </div>
-
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        <Metric label="Coverage" value="RW-level" change="Monitor" />
-        <Metric label="Quality" value="Audit" change="Review" />
-        <Metric label="Output" value="Report" change="Export" />
-      </div>
-
-      <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-        <div className="flex items-center justify-between">
-          <p className="text-[10px] font-semibold text-slate-600">
-            Survey Progress & Quality
-          </p>
-          <span className="text-[9px] text-slate-400">RW Monitoring</span>
+        {/* Pipeline diagram, sourced from the project's actual workflow steps */}
+        <div className="mt-4 space-y-1.5">
+          <PipelineRow steps={steps.slice(0, 3)} startNumber={1} />
+          <PipelineRow steps={steps.slice(3, 6)} startNumber={4} />
         </div>
-
-        <BarChart values={[48, 70, 58, 82, 64, 88, 76]} />
       </div>
 
-      <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2.5">
-        <span className="text-[9px] font-medium text-slate-500">
-          Data Quality Workflow
-        </span>
-
-        <span className="rounded-full bg-brand-50 px-2 py-1 text-[9px] font-semibold text-brand-600">
-          Survey Analytics
+      {/* Code badge — this project only ships as source code on GitHub */}
+      <div className="mt-3 flex items-center justify-between rounded-xl bg-navy-950 px-3 py-2.5">
+        <div className="flex items-center gap-2">
+          <GithubIcon className="h-4 w-4 text-white" />
+          <span className="text-[9px] font-medium text-slate-200">
+            Open source on GitHub
+          </span>
+        </div>
+        <span className="flex items-center gap-1 rounded-full bg-white/10 px-2 py-1 text-[9px] font-semibold text-emerald-300">
+          <CodeIcon className="h-3 w-3" />
+          Python
         </span>
       </div>
     </div>
@@ -273,7 +307,7 @@ export default function DashboardPreview({ type, compact = false }) {
   if (type === "kimia") return <KimiaPreview compact={compact} />;
   if (type === "sales") return <SalesPreview />;
   if (type === "excel") return <ExcelPreview />;
-  if (type === 'descan') return <DescanPreview />;
+  if (type === "descan") return <DescanPreview />;
   return <ChatbotPreview />;
 }
 

@@ -22,27 +22,14 @@ export default function ProjectCard({ project, onOpen }) {
       "
     >
       <div
-        className="
-        h-[320px]
+        className={`
         overflow-hidden
         rounded-t-2xl
         bg-slate-50
-        p-3
-        sm:p-4
-        "
+        ${project.cardImage ? "aspect-video" : "h-[320px] p-3 sm:p-4"}
+        `}
       >
-        <div
-          className="
-          h-full
-          w-full
-          transition-transform
-          duration-500
-          ease-out
-          group-hover:scale-[1.02]
-          "
-        >
-          <ProjectMedia project={project} />
-        </div>
+        <ProjectMedia project={project} />
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">

@@ -96,7 +96,12 @@ export default function ProjectModal({ project, onClose }) {
             </div>
 
             <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-slate-50 p-3 sm:p-4">
-              <ProjectMedia project={project} className="shadow-soft" eager />
+              <ProjectMedia
+                project={project}
+                className="shadow-soft"
+                eager
+                fit="contain"
+              />
             </div>
           </div>
 
