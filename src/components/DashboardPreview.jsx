@@ -255,12 +255,12 @@ function PipelineRow({ steps, startNumber }) {
 
 function DescanPreview() {
   const steps = [
-    "Data Collection",
-    "Data Prep",
-    "Validation",
-    "Quality Check",
-    "Analysis",
-    "Reporting",
+    "Survey Data Collection",
+    "Data Preparation",
+    "Data Validation",
+    "Quality Monitoring",
+    "Descriptive Analysis",
+    "Visualization & Reporting",
   ];
 
   return (
