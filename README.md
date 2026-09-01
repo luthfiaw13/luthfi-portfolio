@@ -1,4 +1,4 @@
-# Luthfi Awaludin — Personal Portfolio
+# Luthfi Awaludin - Personal Portfolio
 
 A responsive single-page portfolio built with React, Vite, and Tailwind CSS. The design is intentionally restrained, professional, data-oriented, and optimized for recruiter scanning.
 
@@ -50,20 +50,20 @@ The source screenshots were optimized to WebP for faster loading while keeping e
 
 ## Project links currently configured
 
-- Kimia Farma Performance Analytics — Live Google Looker Studio dashboard
-- Kitchen Equipment Sales Analysis — Live Google Looker Studio dashboard
-- BAKUL Kahuripan Rule-Based Chatbot — Live BAKUL Kahuripan website
-- Microsoft Excel Business Analysis Dashboard — screenshot only; no public live URL because the project is an Excel workbook
+- Kimia Farma Performance Analytics - Live Google Looker Studio dashboard
+- Kitchen Equipment Sales Analysis - Live Google Looker Studio dashboard
+- BAKUL Kahuripan Rule-Based Chatbot - Live BAKUL Kahuripan website
+- Microsoft Excel Business Analysis Dashboard - screenshot only; no public live URL because the project is an Excel workbook
 
 ## Main components
 
-- `Navbar.jsx` — sticky desktop/mobile navigation
-- `DashboardPreview.jsx` — lightweight analytics visual used in the hero section
-- `ProjectMedia.jsx` — reusable real-project screenshot renderer
-- `ProjectCard.jsx` — recruiter-focused project summary card
-- `ProjectModal.jsx` — project detail modal with workflow, real screenshots, insights, recommendations, and project links
-- `SectionHeading.jsx` — reusable section title pattern
-- `Footer.jsx` — simple footer
+- `Navbar.jsx` - sticky desktop/mobile navigation
+- `DashboardPreview.jsx` - lightweight analytics visual used in the hero section
+- `ProjectMedia.jsx` - reusable real-project screenshot renderer
+- `ProjectCard.jsx` - recruiter-focused project summary card
+- `ProjectModal.jsx` - project detail modal with workflow, real screenshots, insights, recommendations, and project links
+- `SectionHeading.jsx` - reusable section title pattern
+- `Footer.jsx` - simple footer
 
 ## Accessibility and responsiveness
 
