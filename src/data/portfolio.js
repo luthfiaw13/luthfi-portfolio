@@ -472,11 +472,12 @@ export const experiences = [
     organization: "UKM Seni Musik Universitas Siliwangi",
     period: "2026 – Present",
     description:
-      "Leading membership development, internal engagement, and cadre development activities within the student organization.",
+      "Managed membership data and developed engagement monitoring processes to support organizational decision-making.",
     bullets: [
-      "Coordinate membership and cadre development programs for active members.",
-      "Support internal communication, member engagement, and participation across organizational activities.",
-      "Collaborate with other organizational divisions to plan and execute internal development programs.",
+      "Managed a structured membership database covering 160 members across 3 cohorts, including profiles, academic information, contact details, and membership status.",
+      "Performed data validation, monitoring, and segmentation to identify active, passive, and inactive members.",
+      "Developed a member monitoring workflow involving 37 PICs to maintain communication and track engagement across members.",
+      "Analyzed participation patterns and feedback to support program evaluation and membership development strategies.",
     ],
   },
 ];
