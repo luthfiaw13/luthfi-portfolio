@@ -522,7 +522,7 @@ export const skillGroups = [
   {
     title: "Technical Foundations",
     skills: [
-      "Chatbot Development",
+      // "Chatbot Development",
       "Information Retrieval",
       "TF-IDF",
       "Basic Machine Learning",

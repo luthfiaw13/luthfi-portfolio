@@ -170,7 +170,7 @@ function HeroProfilePhoto() {
       <div className="relative rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm">
         <div className="overflow-hidden rounded-[1.5rem]">
           <img
-            src="/image/luthfi-profile.jpeg"
+            src="/image/profil-luthfi.jpeg"
             alt="Portrait of Luthfi Awaludin"
             className="h-[480px] w-full object-cover"
           />
