@@ -532,15 +532,28 @@ export const skillGroups = [
 
 export const certifications = [
   {
-    title: "Data Analyst Bootcamp",
-    provider: "KarirNex",
-    date: "July 2026",
+    id: "dqlab-practical-2026",
+    title: "Practical Real Business Application for Data Analyst",
+    provider: "Digital Talent Scholarship",
+    date: "February - December 2026",
     focus:
-      "Data preparation with Excel, SQL analysis in Google BigQuery, Python-based exploratory analysis in Google Colab, and dashboard development with Looker Studio",
-    achievement: "Predicate: Expert",
-    image: "/certificates/data-analyst-karirnex.webp",
+      "Business data analysis, sales trends, SKU outlier exploration, funnel conversion, financial and operational analysis, and inventory risk assessment.",
+    achievement: "89 Training Hours",
+    image: "/certificates/dqlab-practical.webp",
     imageAlt:
-      "KarirNex Certificate of Appreciation for Luthfi Awaludin, Data Analyst Bootcamp, with Expert predicate.",
+      "Digital Talent Scholarship 2026 certificate for Luthfi Awaludin, Practical Real Business Application for Data Analyst by DQLab.",
+  },
+  {
+    id: "dqlab-fundamental-2026",
+    title: "Fundamental of Data Analyst",
+    provider: "Digital Talent Scholarship",
+    date: "February - December 2026",
+    focus:
+      "Data analytics fundamentals, SQL, Python, data processing, exploratory data analysis, data visualization, and master data management.",
+    achievement: "260 Training Hours",
+    image: "/certificates/dqlab-fundamental.webp",
+    imageAlt:
+      "Digital Talent Scholarship 2026 certificate for Luthfi Awaludin, Fundamental of Data Analyst by DQLab.",
   },
   {
     title: "Kimia Farma Big Data Analytics Project-Based Internship",
@@ -550,7 +563,18 @@ export const certifications = [
     achievement: "Average score: 93.44 · Excellent",
     image: "/certificates/kimia-farma-rakamin.webp",
     imageAlt:
-      "Rakamin Academy and Kimia Farma Certificate of Achievement for Luthfi Awaludin in the Big Data Analytics Project-Based Internship Program.",
+    "Rakamin Academy and Kimia Farma Certificate of Achievement for Luthfi Awaludin in the Big Data Analytics Project-Based Internship Program.",
+  },
+  {
+    title: "Data Analyst Bootcamp",
+    provider: "KarirNex",
+    date: "July 2026",
+    focus:
+      "Data preparation with Excel, SQL analysis in Google BigQuery, Python-based exploratory analysis in Google Colab, and dashboard development with Looker Studio",
+    achievement: "Predicate: Expert",
+    image: "/certificates/data-analyst-karirnex.webp",
+    imageAlt:
+      "KarirNex Certificate of Appreciation for Luthfi Awaludin, Data Analyst Bootcamp, with Expert predicate.",
   },
   {
     title: "Microsoft Excel Bootcamp",
